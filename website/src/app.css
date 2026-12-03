@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400..700&display=swap');
 @import "tailwindcss";
 @import "littlefoot/dist/littlefoot.css";
 @plugin "@tailwindcss/typography";
@@ -7,7 +8,7 @@
 
 
 body {
-  font-family: 'Alegreya';
+  font-family: 'Literata', serif;
   -webkit-font-smoothing: antialiased;
 }
 
