@@ -6,6 +6,44 @@
   themes: all;
 }
 
+@plugin "daisyui/theme" {
+  name: "niebla-gris";
+  color-scheme: dark;
+
+  --color-base-100: #171817;
+  --color-base-200: #20211f;
+  --color-base-300: #30302b;
+  --color-base-content: #e5dccb;
+
+  --color-primary: #bda477;
+  --color-primary-content: #171817;
+  --color-secondary: #75634c;
+  --color-secondary-content: #f3ead9;
+  --color-accent: #9c8155;
+  --color-accent-content: #171817;
+  --color-neutral: #292a27;
+  --color-neutral-content: #e5dccb;
+}
+
+@plugin "daisyui/theme" {
+  name: "pergamino";
+  color-scheme: light;
+
+  --color-base-100: #e9dfc9;
+  --color-base-200: #ded1b7;
+  --color-base-300: #cdbd9e;
+  --color-base-content: #352d24;
+
+  --color-primary: #80613d;
+  --color-primary-content: #fff8e9;
+  --color-secondary: #a17d51;
+  --color-secondary-content: #fff8e9;
+  --color-accent: #9b784b;
+  --color-accent-content: #fff8e9;
+  --color-neutral: #554738;
+  --color-neutral-content: #f5ead6;
+}
+
 
 body {
   font-family: 'Literata', serif;
