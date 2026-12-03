@@ -40,11 +40,10 @@ import { resolve } from "$app/paths";
       </p>
     </div>
 
-    <div class="flex gap-4">
-      <a class="btn btn-lg btn-soft btn-primary"href={resolve("/book")" data-sveltekit-preload-data>Read Now</a>
-      <a class="btn btn-lg btn-soft btn-secondary"href={resolve("/download")}">Download</a>
+        <div class="flex gap-4">
+      <a class="btn btn-lg btn-soft btn-primary" href={resolve("/book")}>Read Now</a>
+      <a class="btn btn-lg btn-soft btn-secondary" href={resolve("/download")}>Download</a>
     </div>
-  </div>
 
   <div class="fixed right-0 lg:top-1/3 top-2/9 z-50 flex flex-col gap-2 pr-2">
     <div class="tooltip tooltip-left" data-tip="Donate">
