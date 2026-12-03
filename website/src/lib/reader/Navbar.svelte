@@ -13,6 +13,8 @@
 
   // --- Constants: Themes ---
   const PRIORITY_THEMES = [
+    "niebla-gris",
+    "pergamino",
     "sunset",
     "light",
     "retro",
@@ -22,6 +24,8 @@
     "black",
   ];
   const ALL_THEMES = [
+    "niebla-gris",
+    "pergamino",
     "sunset",
     "light",
     "dark",
