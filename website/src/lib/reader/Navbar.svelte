@@ -58,7 +58,8 @@
   const MISC_THEMES = ALL_THEMES.filter((t) => !PRIORITY_THEMES.includes(t));
 
   // --- Constants: Fonts ---
-  const BOOK_FONTS = [
+const BOOK_FONTS = [
+    "Literata",
     "Alegreya",
     "Bookerly",
     "Roboto",
