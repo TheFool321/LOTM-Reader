@@ -8,6 +8,9 @@ const config = {
     vitePreprocess(),
   ],
   kit: {
+    paths: {
+  base: "/LOTM-Reader",
+},
     adapter: adapter({
       pages: "build",
       assets: "build",
