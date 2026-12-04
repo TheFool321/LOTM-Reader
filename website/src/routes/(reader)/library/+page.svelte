@@ -20,7 +20,7 @@ function zoomIn() {
 }
 
 function zoomOut() {
-  imageZoom = Math.max(imageZoom - 0.5, 1);
+  imageZoom = Math.max(imageZoom - 0.25, 0.25);
 }
   onMount(() => {
   const zipScript = document.createElement("script");
@@ -185,40 +185,44 @@ rendition.hooks.content.register((contents: any) => {
     </p>
   </div>
 
+
 {#if selectedImage}
-  <div class="fixed inset-0 z-[9999] bg-black flex flex-col items-center justify-center">
-    <div class="fixed top-4 right-4 z-[10001] flex gap-3">
+  <div class="fixed inset-0 z-[9999] bg-black flex flex-col items-center justify-between">
+
+    <div class="flex-1 w-full min-h-0 flex items-center justify-center overflow-auto p-2">
+      <img
+        src={selectedImage}
+        alt="Ilustración del libro"
+        style={`max-width:100%; max-height:100%; width:auto; height:auto; object-fit:contain; transform:scale(${imageZoom});`}
+      />
+    </div>
+
+    <div class="w-full flex justify-center items-center gap-5 py-4 pb-6 bg-[#171717] shrink-0">
       <button
         onclick={zoomOut}
         aria-label="Reducir imagen"
-        style="width:48px;height:48px;border-radius:50%;background:#222;color:white;border:2px solid white;font-size:28px;"
+        style="width:52px;height:52px;border-radius:50%;background:#292929;color:white;border:2px solid white;font-size:30px;"
       >
         −
       </button>
+
       <button
         onclick={zoomIn}
         aria-label="Ampliar imagen"
-        style="width:48px;height:48px;border-radius:50%;background:#222;color:white;border:2px solid white;font-size:28px;"
+        style="width:52px;height:52px;border-radius:50%;background:#292929;color:white;border:2px solid white;font-size:30px;"
       >
         +
       </button>
+
       <button
         onclick={closeImage}
         aria-label="Cerrar imagen"
-        style="width:48px;height:48px;border-radius:50%;background:#222;color:white;border:2px solid white;font-size:24px;"
+        style="width:52px;height:52px;border-radius:50%;background:#292929;color:white;border:2px solid white;font-size:25px;"
       >
         ✕
       </button>
     </div>
-
-    <div class="w-full h-full overflow-auto flex items-center justify-center">
-      <img
-        src={selectedImage}
-        alt="Ilustración del libro"
-        style={`width: ${imageZoom * 100}%; max-width: none; height: auto;`}
-        class="object-contain"
-      />
-    </div>
   </div>
 {/if}
+
 </div>
