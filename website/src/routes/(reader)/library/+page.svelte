@@ -184,16 +184,29 @@ rendition.hooks.content.register((contents: any) => {
       Tus archivos se abren localmente desde tu dispositivo.
     </p>
   </div>
+
 {#if selectedImage}
   <div class="fixed inset-0 z-[9999] bg-black flex flex-col items-center justify-center">
-    <div class="absolute top-4 right-4 z-10 flex gap-3">
-      <button class="btn btn-circle btn-outline text-white" onclick={zoomOut}>
+    <div class="fixed top-4 right-4 z-[10001] flex gap-3">
+      <button
+        onclick={zoomOut}
+        aria-label="Reducir imagen"
+        style="width:48px;height:48px;border-radius:50%;background:#222;color:white;border:2px solid white;font-size:28px;"
+      >
         −
       </button>
-      <button class="btn btn-circle btn-outline text-white" onclick={zoomIn}>
+      <button
+        onclick={zoomIn}
+        aria-label="Ampliar imagen"
+        style="width:48px;height:48px;border-radius:50%;background:#222;color:white;border:2px solid white;font-size:28px;"
+      >
         +
       </button>
-      <button class="btn btn-circle btn-outline text-white" onclick={closeImage}>
+      <button
+        onclick={closeImage}
+        aria-label="Cerrar imagen"
+        style="width:48px;height:48px;border-radius:50%;background:#222;color:white;border:2px solid white;font-size:24px;"
+      >
         ✕
       </button>
     </div>
@@ -208,5 +221,3 @@ rendition.hooks.content.register((contents: any) => {
     </div>
   </div>
 {/if}
-</div>
-
