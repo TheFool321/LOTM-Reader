@@ -1,72 +1,151 @@
 
+
 <script lang="ts">
   import { onMount, onDestroy } from "svelte";
 
   let readerElement: HTMLDivElement;
   let selectedFile = "";
-  let status = "Selecciona un archivo EPUB para comenzar.";
+  let status = "Selecciona tus manuscritos para comenzar.";
   let loading = false;
   let book: any = null;
   let rendition: any = null;
   let selectedImage = "";
-let imageZoom = 1;
+  let imageZoom = 1;
+  let savedBooks: string[] = [];
 
-function closeImage() {
-  selectedImage = "";
-  imageZoom = 1;
-}
-function zoomIn() {
-  imageZoom = Math.min(imageZoom + 0.5, 4);
-}
+  function openDatabase(): Promise<IDBDatabase> {
+    return new Promise((resolve, reject) => {
+      const request = indexedDB.open("TheFoolsGrimoire", 1);
 
-function zoomOut() {
-  imageZoom = Math.max(imageZoom - 0.25, 0.25);
-}
+      request.onupgradeneeded = () => {
+        const db = request.result;
+        if (!db.objectStoreNames.contains("books")) {
+          db.createObjectStore("books", { keyPath: "name" });
+        }
+      };
+
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+  }
+
+  async function refreshSavedBooks() {
+    const db = await openDatabase();
+
+    savedBooks = await new Promise<string[]>((resolve, reject) => {
+      const transaction = db.transaction("books", "readonly");
+      const request = transaction.objectStore("books").getAllKeys();
+
+      request.onsuccess = () => resolve(request.result as string[]);
+      request.onerror = () => reject(request.error);
+    });
+
+    db.close();
+  }
+
+  async function saveBooks(files: File[]) {
+    const records = [];
+
+    for (const file of files) {
+      if (!file.name.toLowerCase().endsWith(".epub")) continue;
+
+      records.push({
+        name: file.name,
+        data: await file.arrayBuffer(),
+        updatedAt: Date.now()
+      });
+    }
+
+    if (records.length === 0) {
+      throw new Error("No se encontraron archivos EPUB válidos.");
+    }
+
+    const db = await openDatabase();
+
+    await new Promise<void>((resolve, reject) => {
+      const transaction = db.transaction("books", "readwrite");
+      const store = transaction.objectStore("books");
+
+      for (const record of records) {
+        store.put(record);
+      }
+
+      transaction.oncomplete = () => resolve();
+      transaction.onerror = () => reject(transaction.error);
+      transaction.onabort = () => reject(transaction.error);
+    });
+
+    db.close();
+    await refreshSavedBooks();
+
+    return records.length;
+  }
+
+  async function getSavedBook(name: string): Promise<File> {
+    const db = await openDatabase();
+
+    const record = await new Promise<any>((resolve, reject) => {
+      const transaction = db.transaction("books", "readonly");
+      const request = transaction.objectStore("books").get(name);
+
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+
+    db.close();
+
+    if (!record) {
+      throw new Error("No se encontró el manuscrito guardado.");
+    }
+
+    return new File([record.data], record.name, {
+      type: "application/epub+zip"
+    });
+  }
+
   onMount(() => {
-  const zipScript = document.createElement("script");
-  zipScript.src = "https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js";
+    refreshSavedBooks().catch((error) => {
+      console.error(error);
+      status = "No se pudo acceder al almacenamiento local.";
+    });
 
-  zipScript.onload = () => {
-    const epubScript = document.createElement("script");
-    epubScript.src = "https://unpkg.com/epubjs@0.3.93/dist/epub.min.js";
+    const zipScript = document.createElement("script");
+    zipScript.src = "https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js";
 
-    epubScript.onload = () => {
-      status = "Lector preparado. Selecciona tu EPUB.";
+    zipScript.onload = () => {
+      const epubScript = document.createElement("script");
+      epubScript.src = "https://unpkg.com/epubjs@0.3.93/dist/epub.min.js";
+
+      epubScript.onload = () => {
+        status = "Lector preparado. Tu biblioteca local está disponible.";
+      };
+
+      epubScript.onerror = () => {
+        status = "No se pudo cargar EPUB.js.";
+      };
+
+      document.head.appendChild(epubScript);
     };
 
-    epubScript.onerror = () => {
-      status = "No se pudo cargar EPUB.js.";
+    zipScript.onerror = () => {
+      status = "No se pudo cargar JSZip.";
     };
 
-    document.head.appendChild(epubScript);
-  };
+    document.head.appendChild(zipScript);
+  });
 
-  zipScript.onerror = () => {
-    status = "No se pudo cargar JSZip.";
-  };
-
-  document.head.appendChild(zipScript);
-});
-
-  async function openBook(event: Event) {
-    const input = event.currentTarget as HTMLInputElement;
-    const file = input.files?.[0];
-
-    if (!file) return;
-
+  async function loadBookFile(file: File) {
     if (!file.name.toLowerCase().endsWith(".epub")) {
-      status = "Selecciona un archivo EPUB válido.";
-      return;
+      throw new Error("Selecciona un archivo EPUB válido.");
     }
 
     if (!(window as any).ePub) {
-      status = "El lector todavía está cargando. Inténtalo de nuevo.";
-      return;
+      throw new Error("El lector todavía está cargando. Inténtalo de nuevo.");
     }
 
     loading = true;
     selectedFile = file.name;
-    status = "Abriendo tu libro...";
+    status = "Abriendo tu manuscrito...";
 
     try {
       if (rendition) rendition.destroy();
@@ -78,32 +157,76 @@ function zoomOut() {
       await book.ready;
 
       rendition = book.renderTo(readerElement, {
-  width: "100%",
-  height: "100%",
-  flow: "scrolled",
-  spread: "none"
-});
-rendition.hooks.content.register((contents: any) => {
-  const images = contents.document.querySelectorAll("img");
+        width: "100%",
+        height: "100%",
+        flow: "scrolled",
+        spread: "none"
+      });
 
-  images.forEach((img: HTMLImageElement) => {
-    img.style.cursor = "zoom-in";
+      rendition.hooks.content.register((contents: any) => {
+        const images = contents.document.querySelectorAll("img");
 
-    img.addEventListener("click", () => {
-      selectedImage = img.src;
-      imageZoom = 1;
-    });
-  });
-});
+        images.forEach((img: HTMLImageElement) => {
+          img.style.cursor = "zoom-in";
+
+          img.addEventListener("click", () => {
+            selectedImage = img.src;
+            imageZoom = 1;
+          });
+        });
+      });
+
       await rendition.display();
+      status = "Manuscrito abierto correctamente.";
+    } finally {
+      loading = false;
+    }
+  }
 
-      status = "Libro abierto correctamente.";
+  async function openBook(event: Event) {
+    const input = event.currentTarget as HTMLInputElement;
+    const files = Array.from(input.files ?? []);
+
+    if (files.length === 0) return;
+
+    loading = true;
+    status = "Guardando tus manuscritos en este dispositivo...";
+
+    try {
+      const count = await saveBooks(files);
+      status = `${count} manuscrito(s) guardado(s) en tu biblioteca.`;
+
+      await loadBookFile(files[0]);
     } catch (error) {
       console.error(error);
       status = "Error: " + (error instanceof Error ? error.message : String(error));
     } finally {
       loading = false;
+      input.value = "";
     }
+  }
+
+  async function openSavedBook(name: string) {
+    try {
+      const file = await getSavedBook(name);
+      await loadBookFile(file);
+    } catch (error) {
+      console.error(error);
+      status = "Error: " + (error instanceof Error ? error.message : String(error));
+    }
+  }
+
+  function closeImage() {
+    selectedImage = "";
+    imageZoom = 1;
+  }
+
+  function zoomIn() {
+    imageZoom = Math.min(imageZoom + 0.5, 4);
+  }
+
+  function zoomOut() {
+    imageZoom = Math.max(imageZoom - 0.25, 0.25);
   }
 
   function previousPage() {
@@ -119,6 +242,7 @@ rendition.hooks.content.register((contents: any) => {
     if (book) book.destroy();
   });
 </script>
+
 
 <svelte:head>
   <title>Biblioteca — The Fool's Grimoire</title>
@@ -164,6 +288,26 @@ rendition.hooks.content.register((contents: any) => {
       <span class="text-3xl text-[#b58d50]">❧</span>
     </div>
 
+
+
+{#if savedBooks.length > 0}
+  <section class="mb-6 rounded-xl border border-[#987447]/60 bg-[#211923] p-4">
+    <p class="mb-3 text-xs uppercase tracking-[0.25em] text-[#c5a36a]">
+      Manuscritos conservados en este dispositivo
+    </p>
+
+    <div class="space-y-2">
+      {#each savedBooks as savedName}
+        <button
+          class="block w-full rounded-md border border-[#987447]/40 bg-[#171419] px-3 py-3 text-left font-serif text-sm text-[#ead8b5] transition hover:bg-[#72552e]/20"
+          onclick={() => openSavedBook(savedName)}
+        >
+          ◈ {savedName}
+        </button>
+      {/each}
+    </div>
+  </section>
+{/if}
 
 <section class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
 
@@ -245,6 +389,7 @@ rendition.hooks.content.register((contents: any) => {
       <input
         type="file"
         accept=".epub,application/epub+zip"
+        multiple
         class="hidden"
         onchange={openBook}
       />
