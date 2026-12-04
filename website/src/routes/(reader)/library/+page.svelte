@@ -200,25 +200,6 @@ rendition.hooks.content.register((contents: any) => {
       </div>
     {/if}
 
-    <section class="overflow-hidden rounded-xl border border-[#80643d]/70 bg-[#191817] shadow-[0_10px_35px_rgba(0,0,0,0.35)]">
-
-      <div class="flex items-center justify-between border-b border-[#80643d]/50 bg-[#24201d] px-3 py-4 md:px-5">
-        <button
-          class="rounded-md border border-[#80643d]/70 px-4 py-2 font-serif text-sm text-[#e4c995] transition hover:bg-[#80643d]/20"
-          onclick={previousPage}
-        >
-          ← Anterior
-        </button>
-
-        <div class="text-center">
-          <p class="text-[10px] uppercase tracking-[0.3em] text-[#a88953]">
-            Manuscrito
-          </p>
-          <p class="mt-1 font-serif text-sm text-[#e5dccb]">
-            Lectura
-          </p>
-        </div>
-
 
 <div class="min-h-screen overflow-hidden bg-[#100e12] px-4 py-7 text-[#e8dcc5] md:px-8">
   <div class="mx-auto max-w-6xl">
