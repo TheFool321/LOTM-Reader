@@ -8,7 +8,20 @@
   let loading = false;
   let book: any = null;
   let rendition: any = null;
+  let selectedImage = "";
+let imageZoom = 1;
 
+function closeImage() {
+  selectedImage = "";
+  imageZoom = 1;
+}
+function zoomIn() {
+  imageZoom = Math.min(imageZoom + 0.5, 4);
+}
+
+function zoomOut() {
+  imageZoom = Math.max(imageZoom - 0.5, 1);
+}
   onMount(() => {
   const zipScript = document.createElement("script");
   zipScript.src = "https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js";
@@ -70,7 +83,18 @@
   flow: "scrolled",
   spread: "none"
 });
+rendition.hooks.content.register((contents: any) => {
+  const images = contents.document.querySelectorAll("img");
 
+  images.forEach((img: HTMLImageElement) => {
+    img.style.cursor = "zoom-in";
+
+    img.addEventListener("click", () => {
+      selectedImage = img.src;
+      imageZoom = 1;
+    });
+  });
+});
       await rendition.display();
 
       status = "Libro abierto correctamente.";
@@ -160,5 +184,29 @@
       Tus archivos se abren localmente desde tu dispositivo.
     </p>
   </div>
+{#if selectedImage}
+  <div class="fixed inset-0 z-[9999] bg-black flex flex-col items-center justify-center">
+    <div class="absolute top-4 right-4 z-10 flex gap-3">
+      <button class="btn btn-circle btn-outline text-white" onclick={zoomOut}>
+        −
+      </button>
+      <button class="btn btn-circle btn-outline text-white" onclick={zoomIn}>
+        +
+      </button>
+      <button class="btn btn-circle btn-outline text-white" onclick={closeImage}>
+        ✕
+      </button>
+    </div>
+
+    <div class="w-full h-full overflow-auto flex items-center justify-center">
+      <img
+        src={selectedImage}
+        alt="Ilustración del libro"
+        style={`width: ${imageZoom * 100}%; max-width: none; height: auto;`}
+        class="object-contain"
+      />
+    </div>
+  </div>
+{/if}
 </div>
 
