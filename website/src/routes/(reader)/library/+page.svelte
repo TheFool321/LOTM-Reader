@@ -219,8 +219,128 @@ rendition.hooks.content.register((contents: any) => {
           </p>
         </div>
 
+
+<div class="min-h-screen overflow-hidden bg-[#100e12] px-4 py-7 text-[#e8dcc5] md:px-8">
+  <div class="mx-auto max-w-6xl">
+
+    <header class="relative mb-8 overflow-hidden rounded-xl border border-[#967344]/60 bg-[radial-gradient(ellipse_at_top,_#34243e,_#171218_75%)] px-5 py-9 text-center shadow-2xl">
+      <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#d7b574] to-transparent"></div>
+      <div class="text-2xl tracking-[0.5em] text-[#d3ad70]">◈ ✧ ◈</div>
+
+      <p class="mt-3 text-[10px] uppercase tracking-[0.4em] text-[#c5a36a]">
+        The Fool's Grimoire
+      </p>
+
+      <h1 class="mt-3 font-serif text-4xl font-semibold text-[#f0d6a0] md:text-5xl">
+        Biblioteca
+      </h1>
+
+      <p class="mt-3 font-serif text-sm italic tracking-wider text-[#c1ae91] md:text-base">
+        Los registros de la Niebla Gris
+      </p>
+
+      <div class="mx-auto mt-6 h-px w-32 bg-[#967344]"></div>
+
+      <p class="mt-4 text-[10px] uppercase tracking-[0.3em] text-[#a58b68]">
+        Archivo personal de misterios
+      </p>
+    </header>
+
+    <div class="mb-6 flex items-center justify-between gap-3">
+      <div>
+        <p class="text-[10px] uppercase tracking-[0.3em] text-[#a88953]">
+          Colección privada
+        </p>
+        <h2 class="mt-1 font-serif text-2xl text-[#e7c994]">
+          Mis manuscritos
+        </h2>
+      </div>
+      <span class="text-3xl text-[#b58d50]">❧</span>
+    </div>
+
+    <section class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+
+      {#if selectedFile}
+        <article class="group relative overflow-hidden rounded-lg border border-[#987447]/70 bg-[linear-gradient(145deg,#29202d,#171318_70%)] p-4 shadow-xl">
+          <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#d6b273] to-transparent"></div>
+
+          <div class="flex min-h-48 flex-col items-center justify-center rounded border border-[#987447]/40 bg-[radial-gradient(ellipse_at_center,_#49334b,_#211923_75%)] px-4 py-6 text-center">
+            <div class="text-5xl text-[#e0bd7b]">♧</div>
+            <div class="my-3 text-xl tracking-[0.35em] text-[#c49b5c]">◈ ✧ ◈</div>
+            <p class="font-serif text-xl text-[#f0d6a0]">
+              Manuscrito
+            </p>
+            <p class="mt-2 text-[10px] uppercase tracking-[0.25em] text-[#bda47d]">
+              Archivo personal
+            </p>
+          </div>
+
+          <div class="px-2 pt-4 text-center">
+            <p class="text-[10px] uppercase tracking-[0.25em] text-[#a88953]">
+              Archivo abierto
+            </p>
+            <h3 class="mt-2 break-words font-serif text-base text-[#ead8b5]">
+              {selectedFile}
+            </h3>
+            <p class="mt-3 text-xs text-[#b2a18a]">
+              {status}
+            </p>
+          </div>
+        </article>
+      {/if}
+
+      <article class="flex min-h-[320px] flex-col items-center justify-center rounded-lg border border-dashed border-[#987447]/70 bg-[#1b171d] p-6 text-center transition hover:border-[#d1ad70] hover:bg-[#28202a]">
+        <div class="mb-5 text-5xl text-[#c5a36a]">✧</div>
+        <div class="mb-3 text-2xl text-[#b58d50]">＋</div>
+
+        <h3 class="font-serif text-xl text-[#e7c994]">
+          Incorporar un volumen
+        </h3>
+
+        <p class="mt-3 max-w-xs text-sm leading-6 text-[#b2a18a]">
+          Añade un nuevo manuscrito EPUB a tu colección privada
+        </p>
+
+        <label class="mt-6 w-full cursor-pointer rounded-md border border-[#987447] bg-[#72552e]/20 px-4 py-3 font-serif text-sm text-[#ead8b5] transition hover:bg-[#987447]/30">
+          Seleccionar archivo EPUB
+          <input
+            type="file"
+            accept=".epub,application/epub+zip"
+            class="hidden"
+            onchange={openBook}
+          />
+        </label>
+      </article>
+
+    </section>
+
+    {#if loading}
+      <div class="mt-6 rounded-lg border border-[#987447]/50 bg-[#211b24] p-4 text-center font-serif text-[#e1c48f]">
+        Preparando las páginas del manuscrito...
+      </div>
+    {/if}
+
+    <section class="mt-10 overflow-hidden rounded-xl border border-[#987447]/70 bg-[#171419] shadow-[0_12px_40px_rgba(0,0,0,0.5)]">
+
+      <div class="flex items-center justify-between border-b border-[#80643d]/50 bg-[#28212a] px-3 py-4 md:px-5">
         <button
-          class="rounded-md border border-[#80643d]/70 px-4 py-2 font-serif text-sm text-[#e4c995] transition hover:bg-[#80643d]/20"
+          class="rounded-md border border-[#987447]/70 px-3 py-2 font-serif text-sm text-[#e7c994] transition hover:bg-[#987447]/20"
+          onclick={previousPage}
+        >
+          ← Anterior
+        </button>
+
+        <div class="text-center">
+          <p class="text-[10px] uppercase tracking-[0.3em] text-[#b58d50]">
+            Sala de lectura
+          </p>
+          <p class="mt-1 font-serif text-sm text-[#ead8b5]">
+            Manuscrito
+          </p>
+        </div>
+
+        <button
+          class="rounded-md border border-[#987447]/70 px-3 py-2 font-serif text-sm text-[#e7c994] transition hover:bg-[#987447]/20"
           onclick={nextPage}
         >
           Siguiente →
@@ -229,22 +349,22 @@ rendition.hooks.content.register((contents: any) => {
 
       <div
         bind:this={readerElement}
-        class="w-full min-h-[65vh] bg-base-100"
+        class="min-h-[65vh] w-full bg-base-100"
       ></div>
 
-      <div class="border-t border-[#80643d]/40 bg-[#211d19] px-4 py-3 text-center">
-        <p class="text-xs tracking-wider text-[#a99b83]">
-          ✧ FIN DEL MARCO DE LECTURA ✧
+      <div class="border-t border-[#80643d]/40 bg-[#211b24] px-4 py-3 text-center">
+        <p class="text-xs tracking-wider text-[#bda47d]">
+          ◈ FIN DEL MARCO DE LECTURA ◈
         </p>
       </div>
     </section>
 
-    <footer class="py-7 text-center">
-      <div class="mb-3 text-lg text-[#80643d]">◈</div>
-      <p class="text-xs tracking-wider text-[#98866b]">
+    <footer class="py-8 text-center">
+      <div class="mb-3 text-xl text-[#987447]">◈</div>
+      <p class="text-xs tracking-wider text-[#a58b68]">
         Tus manuscritos se abren localmente en tu dispositivo.
       </p>
-      <p class="mt-2 text-[10px] uppercase tracking-[0.3em] text-[#685b49]">
+      <p class="mt-2 text-[10px] uppercase tracking-[0.3em] text-[#76634e]">
         Más allá de la Niebla Gris
       </p>
     </footer>
