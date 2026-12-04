@@ -292,4 +292,3 @@ rendition.hooks.content.register((contents: any) => {
   </div>
 {/if}
 
-</div>
