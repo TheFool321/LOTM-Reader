@@ -156,7 +156,7 @@ const BOOK_FONTS = [
     <div class="tooltip tooltip-bottom" data-tip="Índice (T)">
       <button onclick={openTOC} class="btn btn-outline btn-sm rounded-btn">
         <Icon icon="lucide:table-of-contents" class="size-5" />
-        <span class="hidden sm:inline">Contents</span>
+        <span class="hidden sm:inline">Índice</span>
       </button>
     </div>
 
@@ -195,7 +195,7 @@ const BOOK_FONTS = [
       class="sticky top-0 z-10 bg-base-100/95 backdrop-blur border-b border-base-content/10 p-4 space-y-3"
     >
       <div class="flex justify-between items-center">
-        <h3 class="font-bold text-lg text-primary">Contents</h3>
+        <h3 class="font-bold text-lg text-primary">Índice</h3>
         <form method="dialog">
           <button class="btn btn-sm btn-circle btn-ghost">✕</button>
         </form>
@@ -204,7 +204,7 @@ const BOOK_FONTS = [
         <input
           type="search"
           bind:value={navState.searchQuery}
-          placeholder="Search..."
+          placeholder="Buscar..."
           class="input input-bordered input-sm grow rounded-btn focus:input-primary"
         />
         <select
@@ -234,7 +234,7 @@ const BOOK_FONTS = [
       {/each}
     </div>
   </div>
-  <form method="dialog" class="modal-backdrop"><button>close</button></form>
+  <form method="dialog" class="modal-backdrop"><button>Cerrar</button></form>
 </dialog>
 
 <dialog bind:this={modals.settings} class="modal sm:modal-middle modal-bottom">
@@ -243,12 +243,12 @@ const BOOK_FONTS = [
       class="flex justify-between items-center mb-6 border-b border-base-content/10 pb-4"
     >
       <h3 class="font-bold text-lg flex items-center gap-2 text-primary">
-        <Icon icon="material-symbols:settings-outline-rounded" /> Settings
+        <Icon icon="material-symbols:settings-outline-rounded" /> Ajustes
       </h3>
       <div class="flex gap-2">
         <button
           class="btn btn-xs btn-ghost text-error rounded-btn"
-          onclick={() => prefs.reset()}>Reset</button
+          onclick={() => prefs.reset()}>Restablecer</button
         >
         <form method="dialog">
           <button class="btn btn-sm btn-circle btn-ghost">✕</button>
@@ -259,23 +259,23 @@ const BOOK_FONTS = [
     <div class="grid md:grid-cols-2 gap-8">
       <div class="space-y-4">
         <h4 class="text-xs font-bold opacity-50 uppercase tracking-widest">
-          Appearance
+          Apariencia
         </h4>
 
         <div class="form-control">
-          <label class="label"><span class="label-text">Theme</span></label>
+          <label class="label"><span class="label-text">Tema</span></label>
           <select
             class="select select-bordered select-sm w-full rounded-btn focus:select-primary"
             bind:value={prefs.config.theme}
           >
-            <optgroup label="Recommended">
+            <optgroup label="Recomendados">
               {#each PRIORITY_THEMES as t}
                 <option value={t}
                   >{t.charAt(0).toUpperCase() + t.slice(1)}</option
                 >
               {/each}
             </optgroup>
-            <optgroup label="Other Themes">
+            <optgroup label="Otros temas">
               {#each MISC_THEMES as t}
                 <option value={t}
                   >{t.charAt(0).toUpperCase() + t.slice(1)}</option
@@ -286,17 +286,17 @@ const BOOK_FONTS = [
         </div>
 
         <div class="form-control">
-          <label class="label"><span class="label-text">Font</span></label>
+          <label class="label"><span class="label-text">Tipografía</span></label>
           <select
             class="select select-bordered select-sm w-full rounded-btn focus:select-primary"
             bind:value={prefs.config.font}
           >
-            <optgroup label="Book Fonts">
+            <optgroup label="Tipografías de lectura">
               {#each BOOK_FONTS as f}
                 <option value={f} style="font-family: {f}">{f}</option>
               {/each}
             </optgroup>
-            <optgroup label="System Fonts">
+            <optgroup label="Tipografías del sistema">
               {#each SYSTEM_FONTS as f}
                 <option value={f} style="font-family: {f}">{f}</option>
               {/each}
@@ -311,7 +311,7 @@ const BOOK_FONTS = [
               class="toggle toggle-primary toggle-sm"
               bind:checked={prefs.config.solidBackground}
             />
-            <span class="label-text">Solid Background</span>
+            <span class="label-text">Fondo sólido</span>
           </label>
         </div>
       </div>
@@ -450,7 +450,7 @@ const BOOK_FONTS = [
       </div>
     </div>
   </div>
-  <form method="dialog" class="modal-backdrop"><button>close</button></form>
+  <form method="dialog" class="modal-backdrop"><button>Cerrar</button></form>
 </dialog>
 
 <dialog bind:this={modals.edit} class="modal modal-bottom sm:modal-middle">
@@ -480,5 +480,6 @@ const BOOK_FONTS = [
       </a>
     </div>
   </div>
-  <form method="dialog" class="modal-backdrop"><button>close</button></form>
+  <form method="dialog" class="modal-backdrop">
+<button>Cerrar</button></form>
 </dialog>
