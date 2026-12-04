@@ -63,7 +63,7 @@
       status = "Libro abierto correctamente.";
     } catch (error) {
       console.error(error);
-      status = "No se pudo abrir este EPUB. Comprueba que el archivo esté completo.";
+      status = "Error: " + (error instanceof Error ? error.message : String(error));
     } finally {
       loading = false;
     }
