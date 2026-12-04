@@ -128,7 +128,7 @@ const BOOK_FONTS = [
       ? 'sticky top-0'
       : 'relative'}"
   >
-    <div class="tooltip tooltip-bottom" data-tip="Home (H)">
+    <div class="tooltip tooltip-bottom" data-tip="Inicio (H)">
       <a
         href="/book/{bookSlug}"
         class="btn btn-ghost btn-sm btn-square rounded-btn"
@@ -137,7 +137,7 @@ const BOOK_FONTS = [
       </a>
     </div>
 
-    <div class="tooltip tooltip-bottom" data-tip="Comments (C)">
+    <div class="tooltip tooltip-bottom" data-tip="Comentarios (C)">
       <button
         onclick={() => {
           if (typeof window !== "undefined") {
@@ -153,14 +153,14 @@ const BOOK_FONTS = [
       </button>
     </div>
 
-    <div class="tooltip tooltip-bottom" data-tip="Table of Contents (T)">
+    <div class="tooltip tooltip-bottom" data-tip="Índice (T)">
       <button onclick={openTOC} class="btn btn-outline btn-sm rounded-btn">
         <Icon icon="lucide:table-of-contents" class="size-5" />
         <span class="hidden sm:inline">Contents</span>
       </button>
     </div>
 
-    <div class="tooltip tooltip-bottom" data-tip="Edit (E)">
+    <div class="tooltip tooltip-bottom" data-tip="Editar (E)">
       <button
         onclick={openEdit}
         class="btn btn-ghost btn-sm btn-square rounded-btn"
@@ -169,7 +169,7 @@ const BOOK_FONTS = [
       </button>
     </div>
 
-    <div class="tooltip tooltip-bottom" data-tip="Settings (S)">
+    <div class="tooltip tooltip-bottom" data-tip="Ajustes (S)">
       <button
         onclick={openSettings}
         class="btn btn-ghost btn-sm btn-square rounded-btn"
