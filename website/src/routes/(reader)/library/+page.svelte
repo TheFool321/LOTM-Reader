@@ -125,22 +125,50 @@ rendition.hooks.content.register((contents: any) => {
   <meta name="description" content="Tu biblioteca personal de Lord of the Mysteries." />
 </svelte:head>
 
-<div class="min-h-screen bg-base-100 text-base-content px-4 py-8">
-  <div class="mx-auto max-w-4xl">
-    <div class="text-center mb-8">
-      <p class="text-sm tracking-[0.3em] uppercase opacity-60">
+
+<div class="min-h-screen bg-[#11100f] px-4 py-8 text-[#e5dccb] md:px-8">
+  <div class="mx-auto max-w-5xl">
+
+    <header class="relative mb-10 overflow-hidden rounded-2xl border border-[#80643d]/60 bg-[radial-gradient(ellipse_at_top,_#30243a,_#171411_70%)] px-5 py-10 text-center shadow-[0_0_35px_rgba(0,0,0,0.4)]">
+      <div class="absolute left-0 top-0 h-px w-full bg-gradient-to-r from-transparent via-[#c5a36a] to-transparent"></div>
+
+      <p class="text-xs uppercase tracking-[0.4em] text-[#c5a36a]">
         The Fool's Grimoire
       </p>
-      <h1 class="text-3xl font-serif mt-3">Biblioteca</h1>
-      <p class="opacity-70 mt-3">
-        Tu colección personal de conocimiento y misterio.
+
+      <div class="my-4 text-3xl text-[#c5a36a]">◈ ✧ ◈</div>
+
+      <h1 class="font-serif text-4xl font-semibold text-[#e4c995] md:text-5xl">
+        Biblioteca
+      </h1>
+
+      <p class="mt-4 font-serif text-sm italic tracking-wider text-[#b8a98e] md:text-base">
+        Los registros de la Niebla Gris
       </p>
-    </div>
 
-    <section class="rounded-xl border border-base-content/20 bg-base-200 p-5 mb-6">
-      <h2 class="text-lg font-semibold mb-3">Abrir un volumen</h2>
+      <div class="mx-auto mt-6 h-px w-32 bg-[#80643d]"></div>
+      <p class="mt-4 text-xs tracking-[0.2em] text-[#98866b]">
+        ARCHIVO PERSONAL DE MISTERIOS
+      </p>
+    </header>
 
-      <label class="btn btn-primary w-full">
+    <section class="relative mb-8 overflow-hidden rounded-xl border border-[#80643d]/70 bg-[#1c1a18] p-5 shadow-lg md:p-7">
+      <div class="absolute left-0 top-0 h-full w-1 bg-[#a88953]"></div>
+
+      <div class="flex items-center gap-3">
+        <span class="text-3xl text-[#c5a36a]">♧</span>
+        <div>
+          <h2 class="font-serif text-xl text-[#e4c995] md:text-2xl">
+            Incorporar un nuevo volumen
+          </h2>
+          <p class="mt-1 text-sm text-[#a99b83]">
+            Añade un manuscrito a tu archivo personal
+          </p>
+        </div>
+      </div>
+
+      <label class="mt-6 flex min-h-16 w-full cursor-pointer items-center justify-center gap-3 rounded-lg border border-[#a88953] bg-[#6f542b]/20 px-4 py-4 font-serif text-base tracking-wide text-[#ead8b2] transition hover:bg-[#8d6b36]/30 hover:shadow-[0_0_18px_rgba(180,139,65,0.15)]">
+        <span class="text-2xl">＋</span>
         Seleccionar archivo EPUB
         <input
           type="file"
@@ -150,27 +178,52 @@ rendition.hooks.content.register((contents: any) => {
         />
       </label>
 
-      <p class="text-sm opacity-70 mt-4">{status}</p>
+      <p class="mt-4 text-center text-sm text-[#b9aa91]">
+        {status}
+      </p>
 
       {#if selectedFile}
-        <p class="text-sm mt-2 break-all">
-          Archivo: {selectedFile}
-        </p>
+        <div class="mt-3 rounded-lg border border-[#80643d]/40 bg-black/20 px-4 py-3">
+          <p class="text-xs uppercase tracking-widest text-[#a88953]">
+            Manuscrito seleccionado
+          </p>
+          <p class="mt-1 break-all text-sm text-[#e5dccb]">
+            {selectedFile}
+          </p>
+        </div>
       {/if}
     </section>
 
     {#if loading}
-      <p class="text-center py-8">Preparando las páginas...</p>
+      <div class="mb-5 rounded-lg border border-[#80643d]/40 bg-[#211d19] p-4 text-center font-serif text-[#d5bd8d]">
+        Preparando las páginas del manuscrito...
+      </div>
     {/if}
 
-    <section class="rounded-xl border border-base-content/20 overflow-hidden bg-base-200">
-      <div class="flex justify-between items-center p-3 border-b border-base-content/20">
-        <button class="btn btn-sm btn-outline" onclick={previousPage}>
-          Anterior
+    <section class="overflow-hidden rounded-xl border border-[#80643d]/70 bg-[#191817] shadow-[0_10px_35px_rgba(0,0,0,0.35)]">
+
+      <div class="flex items-center justify-between border-b border-[#80643d]/50 bg-[#24201d] px-3 py-4 md:px-5">
+        <button
+          class="rounded-md border border-[#80643d]/70 px-4 py-2 font-serif text-sm text-[#e4c995] transition hover:bg-[#80643d]/20"
+          onclick={previousPage}
+        >
+          ← Anterior
         </button>
-        <span class="text-sm opacity-70">Lectura</span>
-        <button class="btn btn-sm btn-outline" onclick={nextPage}>
-          Siguiente
+
+        <div class="text-center">
+          <p class="text-[10px] uppercase tracking-[0.3em] text-[#a88953]">
+            Manuscrito
+          </p>
+          <p class="mt-1 font-serif text-sm text-[#e5dccb]">
+            Lectura
+          </p>
+        </div>
+
+        <button
+          class="rounded-md border border-[#80643d]/70 px-4 py-2 font-serif text-sm text-[#e4c995] transition hover:bg-[#80643d]/20"
+          onclick={nextPage}
+        >
+          Siguiente →
         </button>
       </div>
 
@@ -178,12 +231,26 @@ rendition.hooks.content.register((contents: any) => {
         bind:this={readerElement}
         class="w-full min-h-[65vh] bg-base-100"
       ></div>
+
+      <div class="border-t border-[#80643d]/40 bg-[#211d19] px-4 py-3 text-center">
+        <p class="text-xs tracking-wider text-[#a99b83]">
+          ✧ FIN DEL MARCO DE LECTURA ✧
+        </p>
+      </div>
     </section>
 
-    <p class="text-xs opacity-50 text-center mt-5">
-      Tus archivos se abren localmente desde tu dispositivo.
-    </p>
+    <footer class="py-7 text-center">
+      <div class="mb-3 text-lg text-[#80643d]">◈</div>
+      <p class="text-xs tracking-wider text-[#98866b]">
+        Tus manuscritos se abren localmente en tu dispositivo.
+      </p>
+      <p class="mt-2 text-[10px] uppercase tracking-[0.3em] text-[#685b49]">
+        Más allá de la Niebla Gris
+      </p>
+    </footer>
+
   </div>
+</div>
 
 
 {#if selectedImage}
