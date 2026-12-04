@@ -12,7 +12,20 @@
   let selectedImage = "";
   let imageZoom = 1;
   let savedBooks: string[] = [];
+  let analyzing = false;
+let indexResults: {
+  file: string;
+  chapters: number;
+  first: number | null;
+  last: number | null;
+}[] = [];
 
+let chapterEntries: {
+  fileName: string;
+  number: number;
+  title: string;
+  href: string;
+}[] = [];
   function openDatabase(): Promise<IDBDatabase> {
     return new Promise((resolve, reject) => {
       const request = indexedDB.open("TheFoolsGrimoire", 1);
@@ -215,6 +228,85 @@
       status = "Error: " + (error instanceof Error ? error.message : String(error));
     }
   }
+  
+  async function analyzeLibrary() {
+    if (!(window as any).ePub) {
+      status = "El lector todavía está cargando.";
+      return;
+    }
+
+    if (savedBooks.length === 0) {
+      status = "No hay manuscritos guardados.";
+      return;
+    }
+
+    analyzing = true;
+    indexResults = [];
+    chapterEntries = [];
+    status = "Analizando los índices de tus manuscritos...";
+
+    try {
+      for (const name of savedBooks) {
+        let parsedBook: any = null;
+
+        try {
+          const file = await getSavedBook(name);
+          parsedBook = (window as any).ePub(await file.arrayBuffer());
+
+          await parsedBook.ready;
+
+          const navigation = await parsedBook.loaded.navigation;
+          const toc = navigation?.toc ?? [];
+
+          function flatten(items: any[]): any[] {
+            return items.flatMap((item) => [
+              item,
+              ...flatten(item.subitems ?? [])
+            ]);
+          }
+
+          const entries = flatten(toc);
+          const foundChapters = [];
+
+          for (const item of entries) {
+            const title = String(item.label ?? "")
+              .replace(/[\u200B-\u200D\uFEFF]/g, "")
+              .trim();
+
+            const match = title.match(/Cap[ií]tulo\s+(\d+)/i);
+
+            if (match) {
+              foundChapters.push({
+                fileName: name,
+                number: Number(match[1]),
+                title,
+                href: String(item.href ?? "")
+              });
+            }
+          }
+
+          chapterEntries.push(...foundChapters);
+
+          indexResults.push({
+            file: name,
+            chapters: foundChapters.length,
+            first: foundChapters[0]?.number ?? null,
+            last: foundChapters[foundChapters.length - 1]?.number ?? null
+          });
+        } finally {
+          if (parsedBook) parsedBook.destroy();
+        }
+      }
+
+      status = `Análisis terminado: ${chapterEntries.length} capítulos encontrados en ${indexResults.length} manuscritos.`;
+    } catch (error) {
+      console.error(error);
+      status = "No se pudo completar el análisis: " +
+        (error instanceof Error ? error.message : String(error));
+    } finally {
+      analyzing = false;
+    }
+  }
 
   function closeImage() {
     selectedImage = "";
@@ -289,6 +381,44 @@
     </div>
 
 
+
+<section class="mb-6 rounded-xl border border-[#987447]/60 bg-[#211923] p-4">
+  <p class="mb-3 font-serif text-lg text-[#e7c994]">
+    Archivo de la Niebla Gris
+  </p>
+
+  <button
+    class="w-full rounded-md border border-[#987447] bg-[#72552e]/30 px-4 py-3 font-serif text-sm text-[#ead8b5] transition hover:bg-[#987447]/40 disabled:opacity-50"
+    onclick={analyzeLibrary}
+    disabled={analyzing || savedBooks.length === 0}
+  >
+    {analyzing ? "Analizando manuscritos..." : "◈ Analizar manuscritos"}
+  </button>
+
+  {#if indexResults.length > 0}
+    <div class="mt-4 space-y-3">
+      <p class="text-xs uppercase tracking-wider text-[#c5a36a]">
+        Resultado del análisis
+      </p>
+
+      {#each indexResults as result}
+        <div class="rounded-md border border-[#987447]/30 bg-[#171419] p-3">
+          <p class="break-words text-sm text-[#ead8b5]">{result.file}</p>
+          <p class="mt-1 text-xs text-[#bda47d]">
+            {result.chapters} capítulos encontrados
+            {#if result.first !== null}
+              · Del {result.first} al {result.last}
+            {/if}
+          </p>
+        </div>
+      {/each}
+
+      <p class="text-sm text-[#d6b273]">
+        Total: {chapterEntries.length} capítulos identificados.
+      </p>
+    </div>
+  {/if}
+</section>
 
 {#if savedBooks.length > 0}
   <section class="mb-6 rounded-xl border border-[#987447]/60 bg-[#211923] p-4">
