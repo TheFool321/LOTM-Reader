@@ -318,11 +318,11 @@ const BOOK_FONTS = [
 
       <div class="space-y-4">
         <h4 class="text-xs font-bold opacity-50 uppercase tracking-widest">
-          Readability
+          Legibilidad
         </h4>
         <div class="grid grid-cols-2 gap-4">
           <div class="form-control">
-            <label class="label text-xs">Size ({prefs.config.fontSize}px)</label
+            <label class="label text-xs">Tamaño ({prefs.config.fontSize}px)</label
             >
             <input
               type="range"
@@ -334,7 +334,7 @@ const BOOK_FONTS = [
           </div>
           <div class="form-control">
             <label class="label text-xs"
-              >Height ({prefs.config.lineHeight})</label
+              >Altura de línea ({prefs.config.lineHeight})</label
             >
             <input
               type="range"
@@ -347,7 +347,7 @@ const BOOK_FONTS = [
           </div>
         </div>
         <div class="form-control">
-          <label class="label text-xs">Weight ({prefs.config.fontWeight})</label
+          <label class="label text-xs">Grosor de letra ({prefs.config.fontWeight})</label
           >
           <input
             type="range"
@@ -378,7 +378,7 @@ const BOOK_FONTS = [
                 class="toggle toggle-primary toggle-sm"
                 bind:checked={prefs.config.indent}
               />
-              <span class="label-text">Indent Paragraphs</span>
+              <span class="label-text">Sangrar párrafos</span>
             </label>
           </div>
           <div class="form-control">
@@ -388,21 +388,21 @@ const BOOK_FONTS = [
                 class="toggle toggle-secondary toggle-sm"
                 bind:checked={prefs.config.hyphens}
               />
-              <span class="label-text">Auto-Hyphenation</span>
+              <span class="label-text">Separación automática de palabras</span>
             </label>
           </div>
         </div>
 
         <div class="divider my-2"></div>
         <h4 class="text-xs font-bold opacity-50 uppercase tracking-widest">
-          Interface
+          Interfaz
         </h4>
 
         <button
           class="btn btn-outline btn-primary btn-sm w-full rounded-btn"
           onclick={toggleFullscreen}
         >
-          <Icon icon="material-symbols:fullscreen" class="size-5" /> Toggle Fullscreen
+          <Icon icon="material-symbols:fullscreen" class="size-5" /> Activar pantalla completa
         </button>
 
         <div class="flex flex-col gap-1">
@@ -413,7 +413,7 @@ const BOOK_FONTS = [
                 class="toggle toggle-sm toggle-accent"
                 bind:checked={prefs.config.navbarSticky}
               />
-              <span class="label-text">Sticky Navbar</span>
+              <span class="label-text">Barra de navegación fija</span>
             </label>
           </div>
           <div class="form-control">
@@ -423,7 +423,7 @@ const BOOK_FONTS = [
                 class="toggle toggle-sm toggle-accent"
                 bind:checked={prefs.config.navbarVisible}
               />
-              <span class="label-text">Show Navbar</span>
+              <span class="label-text">Mostrar barra de navegación</span>
             </label>
           </div>
           <div class="form-control">
@@ -433,7 +433,7 @@ const BOOK_FONTS = [
                 class="toggle toggle-sm toggle-accent"
                 bind:checked={prefs.config.showBottomBanner}
               />
-              <span class="label-text">Info Banner</span>
+              <span class="label-text">Aviso informativo</span>
             </label>
           </div>
           <div class="form-control">
@@ -443,7 +443,7 @@ const BOOK_FONTS = [
                 class="toggle toggle-sm toggle-accent"
                 bind:checked={prefs.config.showComments}
               />
-              <span class="label-text">Show Comments</span>
+              <span class="label-text">Mostrar comentarios</span>
             </label>
           </div>
         </div>
@@ -460,14 +460,14 @@ const BOOK_FONTS = [
         >✕</button
       >
     </form>
-    <h3 class="font-bold text-lg mb-4 text-primary">Contribute</h3>
+    <h3 class="font-bold text-lg mb-4 text-primary">Colaborar</h3>
     <div class="flex flex-col gap-3">
       <a
         href="https://github.com/Bittu5134/LOTM-Reader/blob/main/contributing.md"
         target="_blank"
         class="btn btn-outline btn-primary w-full rounded-btn"
       >
-        <Icon icon="mdi:book-open-page-variant" class="size-5 mr-2" /> Read Guide
+        <Icon icon="mdi:book-open-page-variant" class="size-5 mr-2" /> Leer la guía
       </a>
       <a
         href="https://github.com/Bittu5134/LOTM-Reader/blob/main/chapters/{bookSlug}/{navState.selectedTL}/{readerState.ch_meta.slug
@@ -476,7 +476,7 @@ const BOOK_FONTS = [
         target="_blank"
         class="btn btn-secondary w-full rounded-btn"
       >
-        <Icon icon="mdi:github" class="size-5 mr-2" /> Edit this chapter on Github
+        <Icon icon="mdi:github" class="size-5 mr-2" /> Editar este capítulo en GitHub
       </a>
     </div>
   </div>
