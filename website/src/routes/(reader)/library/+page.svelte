@@ -1,1 +1,151 @@
 
+<script lang="ts">
+  import { onMount, onDestroy } from "svelte";
+
+  let readerElement: HTMLDivElement;
+  let selectedFile = "";
+  let status = "Selecciona un archivo EPUB para comenzar.";
+  let loading = false;
+  let book: any = null;
+  let rendition: any = null;
+
+  onMount(() => {
+    const script = document.createElement("script");
+    script.src = "https://unpkg.com/epubjs/dist/epub.min.js";
+    script.async = true;
+    script.onload = () => {
+      status = "Lector preparado. Selecciona tu EPUB.";
+    };
+    script.onerror = () => {
+      status = "No se pudo cargar el lector. Comprueba tu conexión.";
+    };
+    document.head.appendChild(script);
+  });
+
+  async function openBook(event: Event) {
+    const input = event.currentTarget as HTMLInputElement;
+    const file = input.files?.[0];
+
+    if (!file) return;
+
+    if (!file.name.toLowerCase().endsWith(".epub")) {
+      status = "Selecciona un archivo EPUB válido.";
+      return;
+    }
+
+    if (!(window as any).ePub) {
+      status = "El lector todavía está cargando. Inténtalo de nuevo.";
+      return;
+    }
+
+    loading = true;
+    selectedFile = file.name;
+    status = "Abriendo tu libro...";
+
+    try {
+      if (rendition) rendition.destroy();
+      if (book) book.destroy();
+
+      const contents = await file.arrayBuffer();
+      book = (window as any).ePub(contents);
+
+      await book.ready;
+
+      rendition = book.renderTo(readerElement, {
+        width: "100%",
+        height: "75vh",
+        flow: "paginated",
+        spread: "none"
+      });
+
+      await rendition.display();
+
+      status = "Libro abierto correctamente.";
+    } catch (error) {
+      console.error(error);
+      status = "No se pudo abrir este EPUB. Comprueba que el archivo esté completo.";
+    } finally {
+      loading = false;
+    }
+  }
+
+  function previousPage() {
+    rendition?.prev();
+  }
+
+  function nextPage() {
+    rendition?.next();
+  }
+
+  onDestroy(() => {
+    if (rendition) rendition.destroy();
+    if (book) book.destroy();
+  });
+</script>
+
+<svelte:head>
+  <title>Biblioteca — The Fool's Grimoire</title>
+  <meta name="description" content="Tu biblioteca personal de Lord of the Mysteries." />
+</svelte:head>
+
+<div class="min-h-screen bg-base-100 text-base-content px-4 py-8">
+  <div class="mx-auto max-w-4xl">
+    <div class="text-center mb-8">
+      <p class="text-sm tracking-[0.3em] uppercase opacity-60">
+        The Fool's Grimoire
+      </p>
+      <h1 class="text-3xl font-serif mt-3">Biblioteca</h1>
+      <p class="opacity-70 mt-3">
+        Tu colección personal de conocimiento y misterio.
+      </p>
+    </div>
+
+    <section class="rounded-xl border border-base-content/20 bg-base-200 p-5 mb-6">
+      <h2 class="text-lg font-semibold mb-3">Abrir un volumen</h2>
+
+      <label class="btn btn-primary w-full">
+        Seleccionar archivo EPUB
+        <input
+          type="file"
+          accept=".epub,application/epub+zip"
+          class="hidden"
+          onchange={openBook}
+        />
+      </label>
+
+      <p class="text-sm opacity-70 mt-4">{status}</p>
+
+      {#if selectedFile}
+        <p class="text-sm mt-2 break-all">
+          Archivo: {selectedFile}
+        </p>
+      {/if}
+    </section>
+
+    {#if loading}
+      <p class="text-center py-8">Preparando las páginas...</p>
+    {/if}
+
+    <section class="rounded-xl border border-base-content/20 overflow-hidden bg-base-200">
+      <div class="flex justify-between items-center p-3 border-b border-base-content/20">
+        <button class="btn btn-sm btn-outline" onclick={previousPage}>
+          Anterior
+        </button>
+        <span class="text-sm opacity-70">Lectura</span>
+        <button class="btn btn-sm btn-outline" onclick={nextPage}>
+          Siguiente
+        </button>
+      </div>
+
+      <div
+        bind:this={readerElement}
+        class="w-full min-h-[65vh] bg-base-100"
+      ></div>
+    </section>
+
+    <p class="text-xs opacity-50 text-center mt-5">
+      Tus archivos se abren localmente desde tu dispositivo.
+    </p>
+  </div>
+</div>
+
