@@ -164,61 +164,101 @@ rendition.hooks.content.register((contents: any) => {
       <span class="text-3xl text-[#b58d50]">❧</span>
     </div>
 
-    <section class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
 
-      {#if selectedFile}
-        <article class="group relative overflow-hidden rounded-lg border border-[#987447]/70 bg-[linear-gradient(145deg,#29202d,#171318_70%)] p-4 shadow-xl">
-          <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#d6b273] to-transparent"></div>
+<section class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
 
-          <div class="flex min-h-48 flex-col items-center justify-center rounded border border-[#987447]/40 bg-[radial-gradient(ellipse_at_center,_#49334b,_#211923_75%)] px-4 py-6 text-center">
-            <div class="text-5xl text-[#e0bd7b]">♧</div>
-            <div class="my-3 text-xl tracking-[0.35em] text-[#c49b5c]">◈ ✧ ◈</div>
-            <p class="font-serif text-xl text-[#f0d6a0]">
-              Manuscrito
-            </p>
-            <p class="mt-2 text-[10px] uppercase tracking-[0.25em] text-[#bda47d]">
-              Archivo personal
-            </p>
+  {#if selectedFile}
+    <article class="group relative overflow-hidden rounded-xl border border-[#987447]/70 bg-[#211923] p-4 shadow-xl transition duration-300 hover:-translate-y-1 hover:shadow-[0_12px_30px_rgba(180,139,65,0.16)]">
+
+      <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#e0bd7b] to-transparent"></div>
+
+      <div class="flex gap-4">
+        <div class="relative flex h-48 w-28 shrink-0 items-center justify-center overflow-hidden rounded-sm border border-[#c5a36a]/60 bg-[linear-gradient(90deg,#211523,#49334b_18%,#302039_75%,#17121b)] shadow-[5px_5px_12px_rgba(0,0,0,0.55)]">
+          <div class="absolute left-1 top-0 h-full w-2 border-r border-[#c5a36a]/40 bg-black/20"></div>
+          <div class="absolute inset-2 border border-[#c5a36a]/50"></div>
+          <div class="absolute inset-4 border border-[#c5a36a]/30"></div>
+
+          <div class="relative flex flex-col items-center text-center">
+            <span class="text-2xl text-[#e0bd7b]">◈</span>
+            <span class="my-4 text-3xl text-[#d2aa68]">♧</span>
+            <span class="text-2xl text-[#e0bd7b]">◈</span>
           </div>
+        </div>
 
-          <div class="px-2 pt-4 text-center">
-            <p class="text-[10px] uppercase tracking-[0.25em] text-[#a88953]">
-              Archivo abierto
-            </p>
-            <h3 class="mt-2 break-words font-serif text-base text-[#ead8b5]">
-              {selectedFile}
-            </h3>
-            <p class="mt-3 text-xs text-[#b2a18a]">
-              {status}
-            </p>
-          </div>
-        </article>
-      {/if}
+        <div class="flex min-w-0 flex-1 flex-col justify-center">
+          <p class="text-[9px] uppercase tracking-[0.25em] text-[#b58d50]">
+            Manuscrito abierto
+          </p>
 
-      <article class="flex min-h-[320px] flex-col items-center justify-center rounded-lg border border-dashed border-[#987447]/70 bg-[#1b171d] p-6 text-center transition hover:border-[#d1ad70] hover:bg-[#28202a]">
-        <div class="mb-5 text-5xl text-[#c5a36a]">✧</div>
-        <div class="mb-3 text-2xl text-[#b58d50]">＋</div>
+          <h3 class="mt-3 break-words font-serif text-base leading-6 text-[#f0d6a0]">
+            {selectedFile}
+          </h3>
 
-        <h3 class="font-serif text-xl text-[#e7c994]">
-          Incorporar un volumen
-        </h3>
+          <div class="my-3 h-px w-12 bg-[#987447]"></div>
 
-        <p class="mt-3 max-w-xs text-sm leading-6 text-[#b2a18a]">
-          Añade un nuevo manuscrito EPUB a tu colección privada
+          <p class="text-xs leading-5 text-[#b2a18a]">
+            {status}
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-4 border-t border-[#987447]/40 pt-3 text-center">
+        <p class="text-[9px] uppercase tracking-[0.3em] text-[#a88953]">
+          The Fool's Grimoire
+        </p>
+      </div>
+    </article>
+  {/if}
+
+  <article class="group relative overflow-hidden rounded-xl border border-dashed border-[#987447]/70 bg-[#1b171d] p-4 transition duration-300 hover:-translate-y-1 hover:border-[#d1ad70] hover:bg-[#251c29]">
+
+    <div class="flex gap-4">
+      <div class="relative flex h-48 w-28 shrink-0 items-center justify-center overflow-hidden rounded-sm border border-[#987447]/60 bg-[linear-gradient(90deg,#211523,#3a2a3e_18%,#28202d_75%,#17121b)] shadow-[5px_5px_12px_rgba(0,0,0,0.5)]">
+        <div class="absolute left-1 top-0 h-full w-2 border-r border-[#c5a36a]/40 bg-black/20"></div>
+        <div class="absolute inset-2 border border-dashed border-[#c5a36a]/50"></div>
+
+        <div class="relative flex flex-col items-center text-center">
+          <span class="text-3xl text-[#d6b273]">✧</span>
+          <span class="my-4 text-4xl text-[#c5a36a]">＋</span>
+          <span class="text-3xl text-[#d6b273]">✧</span>
+        </div>
+      </div>
+
+      <div class="flex min-w-0 flex-1 flex-col justify-center">
+        <p class="text-[9px] uppercase tracking-[0.25em] text-[#a88953]">
+          Nuevo registro
         </p>
 
-        <label class="mt-6 w-full cursor-pointer rounded-md border border-[#987447] bg-[#72552e]/20 px-4 py-3 font-serif text-sm text-[#ead8b5] transition hover:bg-[#987447]/30">
-          Seleccionar archivo EPUB
-          <input
-            type="file"
-            accept=".epub,application/epub+zip"
-            class="hidden"
-            onchange={openBook}
-          />
-        </label>
-      </article>
+        <h3 class="mt-3 font-serif text-xl leading-6 text-[#e7c994]">
+          Añadir un tomo
+        </h3>
 
-    </section>
+        <p class="mt-3 text-xs leading-5 text-[#b2a18a]">
+          Incorpora un nuevo manuscrito EPUB a tu colección.
+        </p>
+      </div>
+    </div>
+
+    <label class="mt-4 flex w-full cursor-pointer items-center justify-center gap-2 rounded-md border border-[#987447] bg-[#72552e]/20 px-3 py-3 font-serif text-sm text-[#ead8b5] transition hover:bg-[#987447]/30">
+      <span class="text-lg">＋</span>
+      Incorporar manuscrito
+      <input
+        type="file"
+        accept=".epub,application/epub+zip"
+        class="hidden"
+        onchange={openBook}
+      />
+    </label>
+
+    <div class="mt-4 border-t border-[#987447]/40 pt-3 text-center">
+      <p class="text-[9px] uppercase tracking-[0.3em] text-[#a88953]">
+        Archivo de la Niebla Gris
+      </p>
+    </div>
+  </article>
+
+</section>
+
 
     {#if loading}
       <div class="mt-6 rounded-lg border border-[#987447]/50 bg-[#211b24] p-4 text-center font-serif text-[#e1c48f]">
