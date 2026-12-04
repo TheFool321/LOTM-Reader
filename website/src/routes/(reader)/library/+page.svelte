@@ -65,11 +65,11 @@
       await book.ready;
 
       rendition = book.renderTo(readerElement, {
-        width: "100%",
-        height: "75vh",
-        flow: "paginated",
-        spread: "none"
-      });
+  width: "100%",
+  height: "100%",
+  flow: "scrolled",
+  spread: "none"
+});
 
       await rendition.display();
 
