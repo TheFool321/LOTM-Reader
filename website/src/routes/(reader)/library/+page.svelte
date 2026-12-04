@@ -10,17 +10,30 @@
   let rendition: any = null;
 
   onMount(() => {
-    const script = document.createElement("script");
-    script.src = "https://unpkg.com/epubjs/dist/epub.min.js";
-    script.async = true;
-    script.onload = () => {
+  const zipScript = document.createElement("script");
+  zipScript.src = "https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js";
+
+  zipScript.onload = () => {
+    const epubScript = document.createElement("script");
+    epubScript.src = "https://unpkg.com/epubjs@0.3.93/dist/epub.min.js";
+
+    epubScript.onload = () => {
       status = "Lector preparado. Selecciona tu EPUB.";
     };
-    script.onerror = () => {
-      status = "No se pudo cargar el lector. Comprueba tu conexión.";
+
+    epubScript.onerror = () => {
+      status = "No se pudo cargar EPUB.js.";
     };
-    document.head.appendChild(script);
-  });
+
+    document.head.appendChild(epubScript);
+  };
+
+  zipScript.onerror = () => {
+    status = "No se pudo cargar JSZip.";
+  };
+
+  document.head.appendChild(zipScript);
+});
 
   async function openBook(event: Event) {
     const input = event.currentTarget as HTMLInputElement;
