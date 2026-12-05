@@ -394,7 +394,9 @@ let chapterEntries: {
   >
     {analyzing ? "Analizando manuscritos..." : "◈ Analizar manuscritos"}
   </button>
-
+   <p class="mt-3 text-sm leading-6 text-[#e7c994]">
+  {status}
+</p>
   {#if indexResults.length > 0}
     <div class="mt-4 space-y-3">
       <p class="text-xs uppercase tracking-wider text-[#c5a36a]">
