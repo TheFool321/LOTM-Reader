@@ -525,7 +525,26 @@ chapterEntries.push(...fileChapters);
 {/if}
 
 <section class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+{#each volumes as volume}
+  <article class="group relative overflow-hidden rounded-xl border border-[#987447]/70 bg-[#211923] p-5 shadow-xl transition duration-300 hover:-translate-y-1 hover:border-[#d6b273] hover:shadow-[0_12px_30px_rgba(180,139,65,0.16)]">
+    <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#e0bd7b] to-transparent"></div>
 
+    <div class="flex min-h-48 flex-col items-center justify-center rounded-sm border border-[#987447]/50 bg-[radial-gradient(ellipse_at_center,_#49334b,_#17121b_75%)] p-5 text-center">
+      <span class="text-sm tracking-[0.4em] text-[#d6b273]">◈ ✧ ◈</span>
+      <span class="mt-4 text-xs uppercase tracking-[0.35em] text-[#b58d50]">
+        Volumen {volume.roman}
+      </span>
+      <h3 class="mt-3 font-serif text-2xl text-[#f0d6a0]">
+        {volume.title}
+      </h3>
+      <div class="my-3 h-px w-16 bg-[#987447]"></div>
+      <p class="font-serif text-sm italic text-[#c1ae91]">
+        {volume.spanish}
+      </p>
+      <span class="mt-4 text-xl text-[#d6b273]">❧</span>
+    </div>
+  </article>
+{/each}
   {#if selectedFile}
     <article class="group relative overflow-hidden rounded-xl border border-[#987447]/70 bg-[#211923] p-4 shadow-xl transition duration-300 hover:-translate-y-1 hover:shadow-[0_12px_30px_rgba(180,139,65,0.16)]">
 
