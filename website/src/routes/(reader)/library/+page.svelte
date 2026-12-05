@@ -250,7 +250,20 @@ const volumes: Volume[] = [
       status = "Error: " + (error instanceof Error ? error.message : String(error));
     }
   }
-  
+    async function openChapterEntry(entry: typeof chapterEntries[number]) {
+    try {
+      const file = await getSavedBook(entry.fileName);
+      await loadBookFile(file);
+
+      if (rendition && entry.href) {
+        await rendition.display(entry.href);
+        status = `Capítulo ${entry.number} abierto correctamente.`;
+      }
+    } catch (error) {
+      console.error(error);
+      status = "No se pudo abrir el capítulo.";
+    }
+  }
   async function analyzeLibrary() {
     if (!(window as any).ePub) {
       status = "El lector todavía está cargando.";
