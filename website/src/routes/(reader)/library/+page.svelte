@@ -273,12 +273,12 @@ let chapterEntries: {
               .replace(/[\u200B-\u200D\uFEFF]/g, "")
               .trim();
 
-            const match = title.match(/Cap[ií]tulo\s+(\d+)/i);
+            const match = title.match(/^(?:Cap[ií]tulo\s+(\d+)|(\d+)(?=\s|[:.]))/i);
 
             if (match) {
               foundChapters.push({
                 fileName: name,
-                number: Number(match[1]),
+                number: Number(match[1] ?? match[2]),
                 title,
                 href: String(item.href ?? "")
               });
