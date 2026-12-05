@@ -266,26 +266,86 @@ let chapterEntries: {
           }
 
           const entries = flatten(toc);
-          const foundChapters = [];
+const foundChapters = new Map<number, any>();
 
-          for (const item of entries) {
-            const title = String(item.label ?? "")
-              .replace(/[\u200B-\u200D\uFEFF]/g, "")
-              .trim();
+// Primero recogemos los capítulos del índice EPUB.
+for (const item of entries) {
+  const title = String(item.label ?? "")
+    .replace(/[\u200B-\u200D\uFEFF]/g, "")
+    .trim();
 
-            const match = title.match(/^(?:Cap[ií]tulo\s+(\d+)|(\d+)(?=\s|[:.]))/i);
+  const match = title.match(
+    /^(?:Cap[ií]tulo\s+(\d+)|(\d+)(?=\s|[:.]))/i
+  );
 
-            if (match) {
-              foundChapters.push({
-                fileName: name,
-                number: Number(match[1] ?? match[2]),
-                title,
-                href: String(item.href ?? "")
-              });
-            }
-          }
+  if (match) {
+    const number = Number(match[1] ?? match[2]);
 
-          chapterEntries.push(...foundChapters);
+    foundChapters.set(number, {
+      fileName: name,
+      number,
+      title,
+      href: String(item.href ?? "")
+    });
+  }
+}
+
+// Después revisamos las páginas internas del EPUB.
+const JSZip = (window as any).JSZip;
+const zip = await JSZip.loadAsync(await file.arrayBuffer());
+const opfText = await zip.file("content.opf").async("string");
+const opf = new DOMParser().parseFromString(opfText, "application/xml");
+
+const documents = Array.from(
+  opf.querySelectorAll("manifest item")
+).filter((item: any) =>
+  item.getAttribute("media-type") === "application/xhtml+xml"
+);
+
+for (const documentItem of documents) {
+  const href = documentItem.getAttribute("href") ?? "";
+  const zipFile = zip.file(href);
+
+  if (!zipFile) continue;
+
+  const pageText = await zipFile.async("string");
+  const page = new DOMParser().parseFromString(pageText, "text/html");
+
+  const headings = Array.from(
+    page.querySelectorAll("p, h1, h2, h3")
+  );
+
+  for (const heading of headings) {
+    const title = String(heading.textContent ?? "")
+      .replace(/[\u200B-\u200D\uFEFF]/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+
+    const match = title.match(
+      /^(?:Cap[ií]tulo\s+(\d+)|(\d+)\s+Cap[ií]tulo)/i
+    );
+
+    if (!match) continue;
+
+    const number = Number(match[1] ?? match[2]);
+
+    if (!foundChapters.has(number)) {
+      foundChapters.set(number, {
+        fileName: name,
+        number,
+        title,
+        href
+      });
+    }
+
+    break;
+  }
+}
+
+const fileChapters = Array.from(foundChapters.values())
+  .sort((a, b) => a.number - b.number);
+
+chapterEntries.push(...fileChapters);
 
           indexResults.push({
             file: name,
