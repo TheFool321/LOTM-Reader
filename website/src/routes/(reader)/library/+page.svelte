@@ -26,6 +26,27 @@ let chapterEntries: {
   title: string;
   href: string;
 }[] = [];
+
+type Volume = {
+  number: number;
+  roman: string;
+  title: string;
+  spanish: string;
+  start: number;
+  end: number;
+};
+
+const volumes: Volume[] = [
+  { number: 1, roman: "I", title: "Clown", spanish: "Payaso", start: 1, end: 213 },
+  { number: 2, roman: "II", title: "Faceless", spanish: "Sin Rostro", start: 214, end: 482 },
+  { number: 3, roman: "III", title: "Traveler", spanish: "Viajero", start: 483, end: 732 },
+  { number: 4, roman: "IV", title: "Undying", spanish: "Eterno", start: 733, end: 946 },
+  { number: 5, roman: "V", title: "Red Priest", spanish: "Sacerdote Rojo", start: 947, end: 1150 },
+  { number: 6, roman: "VI", title: "Lightseeker", spanish: "Buscador de Luz", start: 1151, end: 1266 },
+  { number: 7, roman: "VII", title: "Hanged Man", spanish: "El Ahorcado", start: 1267, end: 1353 },
+  { number: 8, roman: "VIII", title: "The Fool", spanish: "El Loco", start: 1354, end: 1430 }
+];
+
   function openDatabase(): Promise<IDBDatabase> {
     return new Promise((resolve, reject) => {
       const request = indexedDB.open("TheFoolsGrimoire", 1);
