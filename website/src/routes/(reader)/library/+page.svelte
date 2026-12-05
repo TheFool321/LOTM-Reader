@@ -347,12 +347,14 @@ const fileChapters = Array.from(foundChapters.values())
 
 chapterEntries.push(...fileChapters);
 
+          
           indexResults.push({
             file: name,
-            chapters: foundChapters.length,
-            first: foundChapters[0]?.number ?? null,
-            last: foundChapters[foundChapters.length - 1]?.number ?? null
+            chapters: fileChapters.length,
+            first: fileChapters[0]?.number ?? null,
+            last: fileChapters[fileChapters.length - 1]?.number ?? null
           });
+
         } finally {
           if (parsedBook) parsedBook.destroy();
         }
