@@ -2,9 +2,18 @@
 
 <script lang="ts">
   import { onMount, onDestroy } from "svelte";
+  type Volume = {
+  number: number;
+  roman: string;
+  title: string;
+  spanish: string;
+  start: number;
+  end: number;
+};
 
   let readerElement: HTMLDivElement;
   let selectedFile = "";
+  let selectedVolume: Volume | null = null;
   let status = "Selecciona tus manuscritos para comenzar.";
   let loading = false;
   let book: any = null;
@@ -27,14 +36,6 @@ let chapterEntries: {
   href: string;
 }[] = [];
 
-type Volume = {
-  number: number;
-  roman: string;
-  title: string;
-  spanish: string;
-  start: number;
-  end: number;
-};
 
 const volumes: Volume[] = [
   { number: 1, roman: "I", title: "Clown", spanish: "Payaso", start: 1, end: 213 },
