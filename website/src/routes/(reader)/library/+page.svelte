@@ -536,12 +536,15 @@ chapterEntries.push(...fileChapters);
       {/each}
     </div>
   </section>
-{/if}
-
+{/if
 <section class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
 {#each volumes as volume}
-  <article class="group relative overflow-hidden rounded-xl border border-[#987447]/70 bg-[#211923] p-5 shadow-xl transition duration-300 hover:-translate-y-1 hover:border-[#d6b273] hover:shadow-[0_12px_30px_rgba(180,139,65,0.16)]">
-    <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#e0bd7b] to-transparent"></div>
+<button
+  type="button"
+  onclick={() => selectedVolume = volume}
+  class="group relative w-full overflow-hidden rounded-xl border border-[#987447]/70 bg-[#211923] p-5 text-center shadow-xl transition duration-300 hover:-translate-y-1 hover:border-[#d6b273]"
+>
+      <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#e0bd7b] to-transparent"></div>
 
     <div class="flex min-h-48 flex-col items-center justify-center rounded-sm border border-[#987447]/50 bg-[radial-gradient(ellipse_at_center,_#49334b,_#17121b_75%)] p-5 text-center">
       <span class="text-sm tracking-[0.4em] text-[#d6b273]">◈ ✧ ◈</span>
@@ -557,7 +560,7 @@ chapterEntries.push(...fileChapters);
       </p>
       <span class="mt-4 text-xl text-[#d6b273]">❧</span>
     </div>
-  </article>
+  </button>
 {/each}
   {#if selectedFile}
     <article class="group relative overflow-hidden rounded-xl border border-[#987447]/70 bg-[#211923] p-4 shadow-xl transition duration-300 hover:-translate-y-1 hover:shadow-[0_12px_30px_rgba(180,139,65,0.16)]">
