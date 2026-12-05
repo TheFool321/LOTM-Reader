@@ -654,7 +654,60 @@ chapterEntries.push(...fileChapters);
   </article>
 
 </section>
+{#if selectedVolume}
+  <section class="mt-8 rounded-xl border border-[#987447]/70 bg-[#171419] p-5 shadow-xl">
+    <div class="mb-5 flex items-center justify-between gap-3">
+      <div>
+        <p class="text-xs uppercase tracking-[0.3em] text-[#b58d50]">
+          Archivo del volumen {selectedVolume.roman}
+        </p>
+        <h2 class="mt-2 font-serif text-2xl text-[#f0d6a0]">
+          {selectedVolume.title}
+        </h2>
+        <p class="mt-1 font-serif text-sm italic text-[#c1ae91]">
+          {selectedVolume.spanish}
+        </p>
+      </div>
 
+      <button
+        type="button"
+        onclick={() => selectedVolume = null}
+        class="rounded-md border border-[#987447]/70 px-3 py-2 text-sm text-[#e7c994] hover:bg-[#987447]/20"
+      >
+        Cerrar
+      </button>
+    </div>
+
+    <div class="mb-4 h-px bg-[#987447]/50"></div>
+
+    {#if chapterEntries.length > 0}
+      <p class="mb-4 text-sm text-[#b2a18a]">
+        Capítulos {selectedVolume.start}–{selectedVolume.end}
+      </p>
+
+      <div class="space-y-2">
+        {#each chapterEntries.filter(entry => entry.number >= selectedVolume!.start && entry.number <= selectedVolume!.end) as entry (entry.number)}
+          <button
+            type="button"
+            onclick={() => openChapterEntry(entry)}
+            class="w-full rounded-lg border border-[#987447]/40 bg-[#211923] px-4 py-3 text-left transition hover:border-[#d6b273] hover:bg-[#302337]"
+          >
+            <span class="text-xs text-[#b58d50]">
+              Capítulo {entry.number}
+            </span>
+            <span class="mt-1 block font-serif text-[#ead8b5]">
+              {entry.title}
+            </span>
+          </button>
+        {/each}
+      </div>
+    {:else}
+      <p class="text-sm leading-6 text-[#c1ae91]">
+        Todavía no hay capítulos en el índice. Primero tendrás que analizar los manuscritos EPUB.
+      </p>
+    {/if}
+  </section>
+{/if}
 
     {#if loading}
       <div class="mt-6 rounded-lg border border-[#987447]/50 bg-[#211b24] p-4 text-center font-serif text-[#e1c48f]">
